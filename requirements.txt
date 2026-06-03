@@ -1,0 +1,24 @@
+# Weather-Based Driving Safety Dashboard — ETL Pipeline
+# Required packages — install with: pip install -r requirements.txt
+
+# Open-Meteo API client
+openmeteo-requests==0.3.0
+
+# HTTP caching for API calls (prevents redundant requests during development)
+requests-cache==1.2.1
+
+# Automatic retry logic for transient network failures
+retry-requests==2.0.0
+
+# Data manipulation and transformation
+pandas==2.2.2
+
+# Database connectivity
+sqlalchemy==2.0.30
+psycopg2-binary==2.9.9
+
+# Environment variable management
+python-dotenv==1.0.1
+
+# HTTP requests (transitive dependency, pinned for stability)
+requests==2.32.3

@@ -1,0 +1,5 @@
+,avg_temp_f,max_temp_f,min_temp_f,total_precipitation_in,rainy_days,avg_driving_risk_score,max_driving_risk_score,dangerous_or_severe_days,avg_wind_speed_mph,avg_visibility_miles
+2026-05-31,69.45,80.16,58.74,0.16,False,30.9,30.9,0,77595.97,8.67
+2026-06-07,73.08,85.29,57.12,0.43,1,31.87,49.3,1,107928.89,9.45
+2026-06-14,79.33,93.35,66.17,0.19,5,40.61,47.6,3,79199.48,7.34
+2026-06-21,80.88,91.46,71.39,0.04,3,48.9,50.5,3,76235.78,7.81
