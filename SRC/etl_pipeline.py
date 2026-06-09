@@ -683,17 +683,17 @@ def build_weekly_summary(df: pd.DataFrame) -> pd.DataFrame:
 # STEP 5: LOAD TO POSTGRESQL
 # =============================================================================
 def get_database_url() -> str:
-    load_dotenv()
-    url = os.getenv("SUPABASE_DB_URL")
-    if url:
-        return url
-    password = os.getenv("DB_PASSWORD")
-    db_ref   = os.getenv("DB_REF")
-    if not password or not db_ref:
+    load_dotenv(Path(__file__).resolve().parent / ".env")
+    user     = os.getenv("user")
+    password = os.getenv("password")
+    host     = os.getenv("host")
+    port     = os.getenv("port", "5432")
+    dbname   = os.getenv("dbname", "postgres")
+    if not password or not host:
         raise RuntimeError(
-            "Set SUPABASE_DB_URL, or set both DB_PASSWORD and DB_REF in your .env file."
+            "Set 'password' and 'host' in your etl/.env file."
         )
-    return f"postgresql+psycopg2://postgres:{password}@db.{db_ref}.supabase.co:5432/postgres"
+    return f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{dbname}"
 
 
 def table_reset_enabled() -> bool:

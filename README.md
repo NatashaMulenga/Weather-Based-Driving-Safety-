@@ -15,19 +15,25 @@ This project implements a complete Python-based ETL pipeline that fetches a 16-d
 
 ```
 project/
-├── src/
-│   └── etl_pipeline.py          # Main ETL script
-├── data/
-│   ├── weather_codes.csv        # WMO weather code reference (required)
-│   ├── daily_weather_forecast.csv   # Output: daily forecast (auto-generated)
-│   └── weekly_weather_summary.csv  # Output: weekly aggregation (auto-generated)
+├── data/                          # Input reference files and generated CSV outputs
+│   ├── weather_codes.csv          # WMO weather code reference (required — add manually)
+│   ├── daily_weather_forecast.csv # Output: daily forecast (auto-generated)
+│   └── weekly_weather_summary.csv # Output: weekly aggregation (auto-generated)
+├── docs/
+│   └── VALIDATION.md              # Data validation documentation (8 checks)
+├── diagrams/                      # Architecture and pipeline diagrams
+├── etl/
+│   ├── etl_pipeline.py            # Main ETL script
+│   └── .env                       # Environment variables (not committed — see .env.example)
+├── dashboard/
+│   └── driving_safety_dashboard.py # Plotly Dash dashboard
+├── sql/                           # SQL scripts (schema, queries, seed data)
 ├── logs/
-│   └── etl_pipeline.log         # Execution log (auto-generated)
-├── .env                         # Environment variables (not committed)
+│   └── etl_pipeline.log           # Execution log (auto-generated)
+├── presentation/                  # Slide decks and project deliverables
 ├── .gitignore
 ├── requirements.txt
-├── README.md
-└── VALIDATION.md
+└── README.md
 ```
 
 ---
@@ -49,7 +55,7 @@ pip install -r requirements.txt
 
 ### 3. Configure environment variables
 
-Create a `.env` file in the project root:
+Create a `.env` file inside the `etl/` folder (copy from `.env.example`):
 
 ```env
 DB_PASSWORD=your_supabase_database_password
@@ -68,7 +74,7 @@ RESET_TABLES=true
 
 Place `weather_codes.csv` in the `data/` folder. It must contain two columns:
 
-| Code | Description |
+| Code | Description  |
 |------|-------------|
 | 0    | Clear sky   |
 | 1    | Mainly clear |
@@ -76,10 +82,16 @@ Place `weather_codes.csv` in the `data/` folder. It must contain two columns:
 
 Codes with multiple values can be comma-separated in a single row (e.g. `61, 63`).
 
-### 5. Run the pipeline
+### 5. Run the ETL pipeline
 
 ```bash
-python src/etl_pipeline.py
+python etl/etl_pipeline.py
+```
+
+### 6. Run the dashboard
+
+```bash
+python dashboard/driving_safety_dashboard.py
 ```
 
 ---
@@ -148,6 +160,12 @@ For the PostgreSQL database, `RESET_TABLES=true` (default) drops and recreates a
 ## Logging
 
 Logs are written to both the console and `logs/etl_pipeline.log`. Each validation check outputs a `[PASS]`, `[WARN]`, or `[FAIL]` message. The log file appends across runs for a full audit trail.
+
+---
+
+## Data Validation
+
+See [`docs/VALIDATION.md`](docs/VALIDATION.md) for full documentation of all 8 validation checks.
 
 ---
 
